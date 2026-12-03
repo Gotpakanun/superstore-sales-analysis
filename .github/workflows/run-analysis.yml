@@ -1,0 +1,38 @@
+# รัน analysis.R บน GitHub อัตโนมัติ แล้ว commit กราฟ (images/) และตาราง (outputs/) กลับเข้า repo
+name: Run R analysis
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "analysis.R"
+      - "data/**"
+      - ".github/workflows/run-analysis.yml"
+  workflow_dispatch:   # กดรันเองได้จากแท็บ Actions
+
+permissions:
+  contents: write      # อนุญาตให้ workflow commit ผลลัพธ์กลับเข้า repo
+
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true   # ติดตั้ง package แบบ binary เร็วกว่า
+
+      - name: Install R packages
+        run: Rscript -e 'install.packages(c("readr","dplyr","ggplot2","lubridate","janitor","scales"))'
+
+      - name: Run analysis.R
+        run: Rscript analysis.R
+
+      - name: Commit results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add images outputs
+          git diff --cached --quiet || git commit -m "Update charts and tables from analysis.R"
+          git push
