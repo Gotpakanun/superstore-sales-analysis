@@ -1,0 +1,36 @@
+# รันทุก query ใน sql/ ด้วย SQLite บน GitHub แล้ว commit ผลลัพธ์ (sql/RESULTS.md) กลับเข้า repo
+name: Run SQL analysis
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "sql/*.sql"
+      - "sql/run_all.sh"
+      - "data/**"
+      - ".github/workflows/run-sql.yml"
+  workflow_dispatch:   # กดรันเองได้จากแท็บ Actions
+
+permissions:
+  contents: write
+
+jobs:
+  sql:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Install SQLite (ถ้ายังไม่มี)
+        run: command -v sqlite3 || (sudo apt-get update && sudo apt-get install -y sqlite3)
+
+      - name: Run all queries
+        run: bash sql/run_all.sh
+
+      - name: Commit results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add sql/RESULTS.md
+          git diff --cached --quiet || git commit -m "Update SQL results"
+          git pull --rebase
+          git push
