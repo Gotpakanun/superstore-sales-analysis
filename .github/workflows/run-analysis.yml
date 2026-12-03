@@ -1,4 +1,4 @@
-﻿# เธฃเธฑเธ analysis.R เธเธ GitHub เธญเธฑเธ•เนเธเธกเธฑเธ•เธด เนเธฅเนเธง commit เธเธฃเธฒเธ (images/) เนเธฅเธฐเธ•เธฒเธฃเธฒเธ (outputs/) เธเธฅเธฑเธเน€เธเนเธฒ repo
+﻿# รัน analysis.R บน GitHub อัตโนมัติ แล้ว commit กราฟ (images/) และตาราง (outputs/) กลับเข้า repo
 name: Run R analysis
 
 on:
@@ -8,10 +8,10 @@ on:
       - "analysis.R"
       - "data/**"
       - ".github/workflows/run-analysis.yml"
-  workflow_dispatch:   # เธเธ”เธฃเธฑเธเน€เธญเธเนเธ”เนเธเธฒเธเนเธ—เนเธ Actions
+  workflow_dispatch:   # กดรันเองได้จากแท็บ Actions
 
 permissions:
-  contents: write      # เธญเธเธธเธเธฒเธ•เนเธซเน workflow commit เธเธฅเธฅเธฑเธเธเนเธเธฅเธฑเธเน€เธเนเธฒ repo
+  contents: write      # อนุญาตให้ workflow commit ผลลัพธ์กลับเข้า repo
 
 jobs:
   analyze:
@@ -21,7 +21,7 @@ jobs:
 
       - uses: r-lib/actions/setup-r@v2
         with:
-          use-public-rspm: true   # เธ•เธดเธ”เธ•เธฑเนเธ package เนเธเธ binary เน€เธฃเนเธงเธเธงเนเธฒ
+          use-public-rspm: true   # ติดตั้ง package แบบ binary เร็วกว่า
 
       - name: Install R packages
         run: Rscript -e 'install.packages(c("readr","dplyr","ggplot2","lubridate","janitor","scales"))'
