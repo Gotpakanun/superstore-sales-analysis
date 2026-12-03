@@ -223,6 +223,7 @@ superstore-sales-analysis/
 ├── data/store.csv              # ข้อมูลดิบ
 ├── images/                     # กราฟที่ได้ (สร้างอัตโนมัติ)
 ├── outputs/                    # ตารางสรุปเป็น CSV (สร้างอัตโนมัติ)
+├── looker-studio/README.md     # คู่มือสร้าง Dashboard บน Looker Studio
 ├── sql/
 │   ├── 00_create_table.sql     # สร้างตาราง store
 │   ├── 01_...sql – 09_...sql   # query ตอบคำถามธุรกิจ (มีคอมเมนต์ภาษาไทย)
@@ -255,6 +256,6 @@ superstore-sales-analysis/
 
 ## 🚀 สิ่งที่จะทำต่อ
 
-- [ ] ทำ Dashboard บน **Looker Studio** จากข้อมูลชุดเดียวกัน (KPI scorecard + filter ตาม Region / Category)
+- [ ] ทำ Dashboard บน **Looker Studio** จากข้อมูลชุดเดียวกัน (KPI scorecard + filter ตาม Region / Category) — กำลังทำตาม [คู่มือทีละขั้น](looker-studio/README.md)
 - [x] เขียนคำถามเดียวกันด้วย **SQL** เพื่อเทียบกับ R
 - [ ] ทดสอบทางสถิติว่า margin ของแต่ละกลุ่มส่วนลดต่างกันอย่างมีนัยสำคัญไหม (t-test / regression)
